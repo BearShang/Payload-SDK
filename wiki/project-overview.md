@@ -2,7 +2,7 @@
 title: Payload-SDK 项目概览
 type: overview
 status: draft
-updated: 2026-09-08
+updated: 2026-11-02
 sources: []
 tags:
   - overview
@@ -22,11 +22,17 @@ tags:
 | [psdk_lib](../psdk_lib/) | SDK 头文件与库文件 | 电源与版本头文件已摄取，其余待摄取 |
 | [samples](../samples/) | C/C++ 示例与平台适配目录 | 电源/GD32 GPIO/Linux USB 定向摄取，未运行 |
 | [doc](../doc/) | 参考设计与随仓资料 | 待摄取 |
-| [hardware](../hardware/) | 当前项目的硬件资料 | 单页 PDF 已视觉复核供电/跳帽/USB 拓扑，发布状态及实物未验证 |
+| [hardware](../hardware/) | 当前项目的硬件资料 | 新 STM32 单页图已视觉复核；旧转接板图位于 archieve，均不代表实物验证 |
 | [tools](../tools/) | 随仓工具及本轮增加的 Wiki 工具 | 原有工具待摄取 |
 | [LLM Wiki](../LLM%20Wiki.md) | 知识库理念说明 | 保留原文，未建立来源笔记 |
 
-## 当前边界
+## 当前路线
+
+2026-11-02 用户改用 [[wiki/components/stm32-payload-board|STM32 板与固件]]，其余已归档。新板原理图与 samples/sample_c_stm32 均由用户从 xianyumaijia 导出；当前 Keil 工程仍依赖该目录下 3.14 SDK。根目录 3.16 版本不能代表当前 STM32 工程版本。
+
+本次只读摄取，无编译、烧录或设备操作；既有编译结果见 [[wiki/experiments/keil-long-path-2026-11-02|编译验证记录]]。
+
+## 历史边界（2026-09-08 初始记录）
 
 已完成 [[wiki/architecture/high-power-feasibility|自制板高功率申请可行性]] 的定向资料分析，并经用户授权完成 [[wiki/experiments/e300-usb-readonly-2026-09-08|E300 只读 SSH 能力探测]]。目标明确为独立供电的 E300 运行申请程序，用户在自制板 VCC/GND 测到 24 V 即通过。没有完成 SDK 启动链路的全面摄取，也没有进行 SDK 编译/运行、电压申请、电气测量或飞行测试。
 

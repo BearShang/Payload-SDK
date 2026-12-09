@@ -2,7 +2,7 @@
 title: Payload-SDK Wiki 操作日志
 type: overview
 status: draft
-updated: 2026-09-08
+updated: 2026-12-09
 sources: []
 tags:
   - log
@@ -32,7 +32,7 @@ tags:
 
 - 用户显式调用摄取技能，授权相关硬件与申请流程分析，要求不急于行动。用户补充确认 JUMP 7–8、3–4 分别接地，M400 使用 SkyPort V3；仅作用户报告，不当作实测。
 - 首次摄取 8 个文件，旧哈希均无。逐文件完整新 SHA-256、路径及范围登记在 [[wiki/sources/source-inventory|来源清单]] 及各来源笔记，未采用目录哈希。
-- 来源：hardware/SCH_Schematic2_2026-09-08.pdf（第 1 页完整视觉复核及 JUMP 放大）；psdk_lib/include/dji_power_management.h；psdk_lib/include/dji_version.h；samples/sample_c/module_sample/power_management/test_power_management.c；samples/sample_c/platform/rtos_freertos/gd32f527_development_board/drivers/BSP/apply_high_power.c；samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.c 与 hal_usb_bulk.h；CMakeLists.txt。
+- 来源：hardware/archieve/SCH_Schematic2_2026-09-08.pdf（第 1 页完整视觉复核及 JUMP 放大）；psdk_lib/include/dji_power_management.h；psdk_lib/include/dji_version.h；samples/archieve/sample_c/module_sample/power_management/test_power_management.c；samples/archieve/sample_c/platform/rtos_freertos/gd32f527_development_board/drivers/BSP/apply_high_power.c；samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.c 与 hal_usb_bulk.h；CMakeLists.txt。
 - 新页面：[[wiki/architecture/high-power-feasibility|可行性评估]]、[[wiki/sources/custom-board-schematic|自制原理图]]、[[wiki/sources/power-management-api|电源 API]]、[[wiki/sources/sdk-version|版本]]、[[wiki/sources/power-management-sample|电源示例]]、[[wiki/sources/gd32-high-power-pin|GD32 GPIO]]、[[wiki/sources/linux-usb-bulk-implementation|Linux USB 实现]]、[[wiki/sources/linux-usb-bulk-config|USB 端点配置]]、[[wiki/sources/root-build-entry|构建入口]]。
 - 同步更新 [[wiki/index|索引]]、[[wiki/project-overview|概览]]、[[wiki/sources/source-inventory|来源清单]] 和本日志。官方在线核查链接/日期放入评估，不伪造本地网页身份。
 - 结论范围：两组接地与目标接口规范一致；电压选择仍需 SDK 通信。被动板未提供电脑 Host 到飞机 Host 的 Device/协议桥能力。VCC 与 USB VBUS 在图中分离，实物与承载能力未验证。
@@ -442,3 +442,202 @@ tags:
 
 - wiki_lint.ps1：34 个正式页面，零错误、零警告；test_wiki_tools.ps1：35 项检查全部通过。
 - 两个仓库暂存变更通过已知应用凭据及私钥标记检查，未输出凭据。主仓库 git diff --cached --check 提示 test/raw/e300-usb-connected-2026-09-08.json 文件末尾多余空行；保留原始观察不作改写，此项检查并非通过。参考仓库差异空白检查通过。
+
+## [2026-11-02] query | Keil 嵌套工程缺头文件错误
+
+- 核对 widget_interaction_test 资源文件与 mdk_app 工程，复现 ARMCC 5 相对路径预处理失败；规范化绝对路径和 P: 短路径预处理均通过。
+- 创建 P: 到嵌套 SDK 的映射；首次 Rebuild 有对象写入错误，随后 Build 编译链接为零错误、零警告。未修改 SDK 源码、未烧录运行。
+- 新增 [[wiki/experiments/keil-long-path-2026-11-02|编译验证记录]] 并更新索引。
+
+
+## [2026-11-02] lint | Keil 编译验证记录
+
+- 首次检查发现嵌套副本不在检查器证据路径白名单；保留两份原始编译日志到 test/raw，改用日志作为实验页 sources，正文保留工程链接。
+- 修正后 wiki_lint.ps1：35 个正式页面，零错误、零警告；test_wiki_tools.ps1：35 项全部通过。人工复核预处理成功、补编链接成功与首次 Rebuild 写入失败的区别。
+
+## [2026-11-02] query | 纠正目标工程并修复 STM32 SDK 版本混用
+
+- 用户明确目标为 samples/sample_c_stm32 下的 mdk_app.uvprojx；此前验证了另一份工程，已在实验页与索引纠正适用范围。
+- 原路径完整 Rebuild 复现 1 错误、5 警告；3.14 示例误用根目录 3.16 SDK。仅将该工程 36 处 SDK 引用改为现有嵌套 3.14 头文件及库，未修改业务源码。
+- 再次完整 Rebuild 退出码 0、零错误、零警告；前后日志新增保存到 test/raw/keil-stm32-version-mismatch-2026-11-02.log 和 test/raw/keil-stm32-version-fixed-2026-11-02.log。未烧录运行。
+
+## [2026-11-02] lint | STM32 目标工程纠正
+
+- wiki_lint.ps1：35 个正式页面，零错误、零警告。人工复核两份工程适用范围、版本差异与完整 Rebuild 日志；检查器未修改，沿用本次会话此前 35 项工具回归通过结果。
+
+
+## [2026-11-02] ingest | 当前 STM32 板与固件关键链路
+
+- 用户指定 hardware/SCH_PSDK_STM32_2026-11-02.pdf 与 samples/sample_c_stm32，并确认均从 xianyumaijia 导出，其余已归档。只读摄取 PDF 第 1 页及 13 个关键源码/工程文件，逐文件 SHA-256、符号、范围和首次修订记录见 [[wiki/sources/source-inventory|本批登记]]；不是全目录摄取。
+- 新增 wiki/sources/stm32-* 共 14 页及 [[wiki/components/stm32-payload-board|板卡页]]；更新索引、概览、清单及旧高功率页适用范围。发现高功率模块关闭、V2 分支选 17 V、PD1 缺少图示连接、工程仍依赖卖家包 3.14 SDK；未改源码或运行设备。
+- 按用户已归档说明核对 5 个既有来源，当前 archieve 文件 SHA-256 与旧登记全部一致；同步 Wiki 中的证据路径与链接，各来源笔记保留旧路径、新路径及不变哈希。未移动或修改原始文件。
+- 派生文本与全图/放大截图仅放 wiki/.tmp/stm32-ingest；PDF 字体告警已记录，不推断不可读内容。不复制应用凭据，不暂存、提交或推送。
+
+## [2026-11-02] lint | STM32 摄取与归档引用检查
+
+- wiki_lint.ps1：50 个正式页面，零错误、零警告；test_wiki_tools.ps1：35 项全部通过。git diff --check -- wiki 无空白错误。
+- 摄取结束重新计算本批 14 个文件的 SHA-256，全部与读取时一致。人工复核图纸/源码/既有编译结果的证据边界、GPIO 网络命名、17 V 默认值、关闭的功能开关及未完成范围。
+- 检查器不验证技术语义、标题锚点或全部普通 Markdown 链接。历史 Keil 实验页中的卖家包旧目录链接保留其当时位置，不作为当前构建入口；本批不迁移或恢复卖家包。
+
+
+## [2026-11-02] query | STM32 板连接 M400 后 VCC 13.7 V
+
+- 用户报告连接 M400 后 VCC 仍为 13.7 V，并确认已烧录刚才编译的 sample_c_stm32。作为用户测量及烧录报告写入当前板卡页，同步索引；未虚构原始仪表记录或烧录回读。
+- 回查配置、application.c 条件分支及电源示例；配置哈希与摄取时一致。电源管理示例未启用，不能把本次电压读数视为申请失败；V2 分支 17 V 和 PD1 图示链路缺口仍保留。
+- 尚缺具体测点、参考地、负载、接口路径和运行日志。未修改工程、运行设备、申请电压或提交。
+
+## [2026-11-02] lint | STM32 用户电压报告
+
+- wiki_lint.ps1：50 个正式页面，零错误、零警告；git diff --check -- wiki 通过。人工复核用户报告、源码配置与运行状态证据的区别。
+- 检查器未改，沿用本日此前 35 项工具回归通过结果，本次未重复执行回归。
+
+
+## [2026-11-02] query | STM32 USART2 无输出定位准备
+
+- 用户报告 USART2 没有数据；回查 UART 初始化、MSP、应用启动、工程 MiscControls 与 SystemInit。确认日志口 PA2/PA3、921600 8N1 无流控，USE_BOOTLOADER 与 USE_USB_HOST_UART 均在 MiscControls 启用；向量表和应用地址均为 0x08010000。
+- 更新板卡页、Keil 来源笔记和索引。向用户询问烧录格式/工具/擦除与 bootloader 情况，以及串口接线/参数/监听时机，尚待答复。不把无数据归因于单一故障，未修改代码或接触设备。
+
+## [2026-11-02] lint | STM32 USART2 定位记录
+
+- wiki_lint.ps1：50 个正式页面，零错误、零警告；git diff --check -- wiki 通过。人工区分用户无输出报告、工程配置与未确认的实际烧录/运行状态。工具未改，未重复回归测试。
+
+
+## [2026-11-02] query | Keil 应用 AXF 与无串口信号
+
+- 用户说明 Keil 烧录 mdk_app.axf、应该未同时烧 bootloader；COM12/921600 始终无字节，示波器也验证无信号。探测点及擦除范围未确认。
+- 只读解析本地 AXF：唯一加载段 0x08010000，初始 MSP 0x2001CCA0、复位向量 0x08010255；哈希及范围记录于板卡页。未复制构建产物，未将文件内容当作设备回读。
+- 更新板卡页和索引；下一步核对板上启动/应用两处向量，不因未重新烧 bootloader 就推断板上不存在旧版本。没有设备操作、源码修改、擦写或重新构建。
+
+## [2026-11-02] lint | 应用 AXF 启动证据
+
+- wiki_lint.ps1：50 个正式页面，零错误、零警告；git diff --check -- wiki 通过。复核用户报告、本地文件检查与未取得的设备回读三者边界；工具未改，未重复工具回归。
+
+
+## [2026-11-02] query | AT-Link 回读定位 STM32 引导区为空
+
+- 用户确认 PA2 与 U33 TX 均无示波器信号，并授权自行检查现有调试器/COM3。识别 AT-Link CMSIS-DAP 与虚拟串口，使用 pyOCD generic cortex_m attach，禁止自动解锁及断开恢复，没有复位、暂停、擦写或下载。
+- 两轮检查：0x08000000 起 64 KiB 全 FF；0x08010000 应用加载段 340,856 字节与当前 AXF 完全一致；启动别名向量全 FF，VTOR=0，CPU 前后均 LOCKUP。确认为偏移应用缺少启动引导，未据此认定其他运行功能可用。
+- COM3 921600/8N1 被动监听 5 秒，0 字节，无发送，DTR/RTS=false；会话结束已关闭。没有保存应用内存内容或探针序列号，只保存向量、状态及哈希摘要。
+- 新增 test/raw/stm32-boot-readback-2026-11-02.json；更新板卡页、索引、来源清单。本轮未修改源码、重编译、擦写或主动启动 CPU，修复待后续明确工程方案。
+
+## [2026-11-02] lint | STM32 调试器回读结果
+
+- wiki_lint.ps1：50 个正式页面，零错误、零警告；git diff --check -- wiki 通过。人工核对空引导区、应用段逐字节一致、LOCKUP 与未实施修复的边界。工具未改，未重复工具回归。
+
+
+## [2026-11-02] query | Bootloader 工程与应用布局配套
+
+- 用户询问能否自行编译烧录 mdk_bootloader.uvprojx；静态核对起点 0x08000000、跳转目标 0x08010000，地址配套。输出名 psdk_demo.axf，当前旧 Rebuild 日志有 L6449E/Target not created，本次未编译或烧录。
+- 记录工程允许整片 IROM、参数区 0x08008000–0x0800FFFF、根 SDK include 依赖；须核对新输出大小和保留应用区的擦除方式。更新板卡页与索引，未把地址配套等同运行修复完成。
+
+## [2026-11-02] lint | Bootloader 配套核查
+
+- wiki_lint.ps1：50 个正式页面，零错误、零警告；git diff --check -- wiki 通过。人工区分地址配套、旧构建失败与尚未执行的新构建/烧录。工具未改，未重复回归。
+
+
+## [2026-11-02] query | Bootloader 新构建与擦除设置
+
+- 用户报告构建成功并展示 Erase Sectors + Program + Verify，Reset and Run 未勾选。只读核查新 AXF 加载段 0x08000000–0x080051A7，20,904 字节，日志零错误零警告。
+- 范围限 Sector 0/1，不碰参数区及应用区；确认截图设置适用于当前 bootloader，用户尚未报告下载完成。未代为下载或复位；同步板卡页、索引。
+
+## [2026-11-02] lint | Bootloader 下载前核查
+
+- wiki_lint.ps1：50 个正式页面，零错误、零警告。人工核对截图选项、AXF 加载段与尚未执行下载的边界；工具未改，未重复回归。
+
+
+## [2026-11-02] query | Bootloader Flash 驱动不一致
+
+- 用户报告 CMSIS-DAP 能读 SW-DP，但下载报 No ST-LINK detected 等错误。核对 uvoptx 为 CMSIS_AGDI.dll；uvprojx Utilities/bUseTDR=0、Flash2 为 ST-LINK DLL。确认下载和调试入口驱动不一致，非擦除选项错误。
+- 查 Keil 官方 Utilities 文档，给出勾选 Use Debug Driver 的修正步骤。补齐前次只核对擦除及加载段的范围；未代改工程、执行下载或复位。更新板卡页及索引。
+
+## [2026-11-02] lint | Flash 驱动选择记录
+
+- wiki_lint.ps1：50 个正式页面，零错误、零警告。复核当前配置、用户错误截图与官方选项含义，未将修正建议写成已修复；工具未改，未重复回归。
+
+
+## [2026-11-02] query | 应用运行后的 UART0 识别日志
+
+- 用户报告日志恢复并释放 COM12。首次 15 秒零字节；随后 SWD 两次均 RUNNING、VTOR=0x08010000，USART3 已配置，未读到缓存变量符号，未虚构收发统计。
+- 用户自行复位，30 秒捕获 1998 字节、设备时间 11.885–37.165 秒 9 条 UART0 识别失败；进一步被动监听 45 秒。保留相关日志及汇总到 test/raw/stm32-uart-identification-2026-11-02.json，未保留凭据。
+- 同步板卡页、索引、清单，纠正当前阶段为应用已运行但飞机通信尚未识别。询问实际接口路径；助手未发命令、复位、暂停或烧录。
+
+- 后续监听实际收到 1315 字节：设备时间 68.765 秒 UART0 connection timeout，68.766 秒 adapter init error stat:225 / core init error。回查 application.c 失败后 goto out 并删除当前启动任务，解释日志停止；不等同 MCU 停机。已将结论补入板卡页和索引。
+
+## [2026-11-02] lint | UART0 识别超时与任务退出
+
+- wiki_lint.ps1：50 个正式页面，零错误、零警告；git diff --check -- wiki 通过。人工复核分段捕获范围、设备时间与超时时长的区别、SDK UART0 到 USART3 映射及任务退出不等于 MCU 停机。工具未改，未重复回归。
+
+
+## [2026-11-02] query | CN2 经 SkyPort V3 接 E1 与 USART3 零接收
+
+- 用户确认新板 CN2 → SkyPort V3 → M400 E1。以同次构建 map 补足 AXF 变量符号缺口，核对当前文件身份和应用向量后，只读 SWD 获取两轮 USART3 缓存索引及最高占用。
+- CPU RUNNING，应用启动标志 false；TX 曾排队且已取走，RX 最高占用为 0。只认定驱动未记录接收，不推断 USB 枚举结果或物理引脚波形。
+- 新增 test/raw/stm32-uart3-counters-2026-11-02.json，同步板卡页、索引、来源清单。下一步建议观察识别期间 PB10/PB11；未复位、暂停、发命令、改代码或申请电压。
+
+## [2026-11-02] lint | SkyPort V3 路径与驱动接收状态
+
+- wiki_lint.ps1：50 个正式页面，零错误、零警告；git diff --check -- wiki 通过。人工核对缓存计数不等于物理波形、用户现场接法不等于图纸标注，未虚构接收总数或枚举结果。工具未改，未重复回归。
+
+## [2026-12-08] query | GD32E508RET6 载荷通信与 24 V 申请可行性
+
+- 对照 E508 目标型号手册与数据表、STM32 申请原始记录和两套本地 PSDK 静态库。使用 E508 启动文件与实际手动申请模块进行离线链接，在 [[wiki/experiments/gd32e508-psdk-port|GD32E508 移植核查]] 记录 Flash、静态 RAM、接口和实机验收条件，并更新索引。
+
+## [2026-12-08] lint | GD32E508 移植核查
+
+- 结构检查覆盖 51 页，0 条警告，2 条错误。旧 STM32 板卡页及其来源页均引用缺失的 `hardware/SCH_PSDK_STM32_2026-11-02.pdf`。此次新增页未报告错误。工具回归 35 项通过，Wiki 差异空白检查通过。
+
+## [2026-12-08] query | E508 原生 USBHS 直连 SkyPort V3
+
+- 对照 DJI E-Port V2 的 VCOM 模式、F527 HAL 及 E508 USBHS CDC 库，复核 RET6 封装引脚和 12 月 1 日交换板 U2 的无连接标记。更新 [[wiki/experiments/gd32e508-psdk-port|E508 移植核查]] 和索引。
+
+## [2026-12-08] lint | E508 原生 USBHS 核查
+
+- 51 页结构检查仍为此前两处 11 月 2 日原理图引用缺失，0 条警告。35 项工具回归与 Wiki 差异空白检查通过。
+
+## [2026-12-09] query | M400 的 FTS_PWM 引脚用途
+
+- 根据 DJI E-Port V2 同轴线引脚表，在 [[wiki/architecture/high-power-feasibility#FTS_PWM 与 24 V 申请|高功率可行性页]] 补充停桨信号方向、E4 端口限制及与 E1 高压申请的区别，并更新索引。
+
+## [2026-12-09] lint | FTS_PWM 引脚查询
+
+- 核查 51 页，3 处既有来源路径失效，涉及两页的 STM32 原理图引用及一页的 12 月 2 日网表引用。0 条警告。35 项工具回归通过，已人工核对 M400 接口表的第 36、37 脚及 E4 限制。
+
+## [2026-12-09] query | DJI-PSDK_v1.0 原理图评审
+
+- 通过 MCP 核对 PWR、MCU 两页网表及原理图 DRC。用户确认三灯按请求档位指示，C12 按现图保留。对照厂商 CDC 示例补记无外部晶振的启动条件，更新 [[wiki/experiments/gd32e508-psdk-port#DJI-PSDK_v1.0 原理图评审|E508 原理图评审]] 和索引。
+
+## [2026-12-09] lint | 原理图评审记录
+
+- Wiki 结构检查覆盖 51 页，报告 3 处既有来源文件引用缺失，0 条警告。缺失项为两处旧 STM32 原理图引用及一处旧网表引用。工具回归 35 项通过。
+
+## [2026-12-09] query | E508 无晶振 USB 时钟边界
+
+- 复核 Rev1.8 数据手册、Rev2.1 用户手册、AN078 和 CDC 示例，修正 [[wiki/experiments/gd32e508-psdk-port#USB 时钟与校准参考|USB 时钟与校准参考]] 并更新索引。区分 IRC48M 可选、精度要求和板级参考条件。外部晶振建议待用户决定。
+
+## [2026-12-09] lint | E508 USB 时钟核查
+
+- 结构检查覆盖 51 页，仍有旧 STM32 原理图和旧网表共 3 处来源引用失效，0 条警告。35 项工具回归通过。
+
+## [2026-12-09] query | MCP 复核 E508 外部晶体
+
+- 用户已添加外部时钟。依据 MCU 页网表、E508 时钟定义与 CDC 示例，在 [[wiki/experiments/gd32e508-psdk-port#USB 时钟与校准参考|移植核查页]] 和索引记录 X1、C212、C213 的连接、PLLUSB 分频和待测项，保留改图前核查依据。
+
+## [2026-12-09] lint | E508 外部晶体复核记录
+
+- 结构检查覆盖 51 页，仍有旧 STM32 原理图和旧网表共 3 处来源引用失效，0 条警告。35 项工具回归通过。
+
+## [2026-12-09] query | 确认 X1 保留无外接反馈电阻的接法
+
+- 用户确认 Q4 按现图继续，忽略外并 1 MΩ 建议。MCP 读回 MCU 页 V1.0 的 OSC_IN_MCU、OSC_OUT_MCU，接线与决定一致。更新 [[wiki/experiments/gd32e508-psdk-port#USB 时钟与校准参考|原理图评审记录]] 和索引，解除审图暂停。
+
+## [2026-12-09] lint | Q4 评审决定
+
+- 结构检查覆盖 51 页，报告 3 处既有来源引用失效，0 条警告。35 项工具回归通过。
+
+## [2026-12-09] query | DJI-PSDK_v1.0 整图审查完成
+
+- 通过 MCP 逐页读取相同的整图网表并执行严格 DRC，对照 DJI 引脚表复核 CN1、USB 与电源网络，补记 PB3/PB4 的 JTAG 复用条件。在 [[wiki/experiments/gd32e508-psdk-port#V1.0 整图审查结论|整图审查结论]] 和索引登记结果与实测边界。
+
+## [2026-12-09] lint | 整图审查结论
+
+- Wiki 结构检查覆盖 51 页，仍有旧 STM32 原理图和旧网表共 3 处引用失效，0 条警告。35 项工具回归通过。

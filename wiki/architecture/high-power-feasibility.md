@@ -2,15 +2,15 @@
 title: 自制转接板申请高功率可行性评估
 type: architecture
 status: draft
-updated: 2026-09-08
+updated: 2026-12-09
 sources:
-  - hardware/SCH_Schematic2_2026-09-08.pdf
+  - hardware/archieve/SCH_Schematic2_2026-09-08.pdf
   - psdk_lib/include/dji_power_management.h
   - psdk_lib/include/dji_version.h
-  - samples/sample_c/module_sample/power_management/test_power_management.c
-  - samples/sample_c/platform/rtos_freertos/gd32f527_development_board/drivers/BSP/apply_high_power.c
-  - samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.c
-  - samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h
+  - samples/archieve/sample_c/module_sample/power_management/test_power_management.c
+  - samples/archieve/sample_c/platform/rtos_freertos/gd32f527_development_board/drivers/BSP/apply_high_power.c
+  - samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.c
+  - samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h
   - CMakeLists.txt
   - test/raw/e300-usb-readonly-2026-09-08.json
   - test/raw/e300-driver-console-2026-09-08.json
@@ -21,6 +21,9 @@ tags:
 ---
 
 # 自制转接板申请高功率可行性评估
+
+> 2026-11-02：本页保留旧转接板/E300 路线分析。用户已切换 [[wiki/components/stm32-payload-board|STM32 板与固件]]；本页跳帽、GPIO 与 24 V 目标不适用于新板的已验证结论。
+
 
 **现场进度更新（2026-09-08）：后续已通过 E300 J10 尝试核心通信，曾识别 M400 / 921600，但未完整初始化。恢复测试又发生设备重启，当前暂停 SDK 和控制台模块重载；未申请或测得 24 V。以下首轮评估中的未运行描述是历史范围，最新过程见 [[wiki/experiments/e300-runtime-console-detach-2026-09-08|实验记录]]。**
 
@@ -57,11 +60,17 @@ tags:
 | 功率承受 | 本图未画 VCC 限流、保险丝、反灌保护或稳压。 | 带载承受能力未验证，不纳入此次电压功能验收 |
 | 其他信号 | JUMP 1–2 是 PPS 对地，5–6 是 FTS 对地，不属于本轮申请所需跳帽。 | 不评估 FTS 安全功能或任何停桨行为 |
 
-本表来自 [自制原理图第 1 页](../../hardware/SCH_Schematic2_2026-09-08.pdf)，视觉范围和限制见 [[wiki/sources/custom-board-schematic|逐文件来源笔记]]。原理图不证明实物可承受任何给定功率。继续通电验证前应先确认 VCC 与电脑 USB VBUS 没有误接；本轮不要求用户带电改线。
+本表来自 [自制原理图第 1 页](../../hardware/archieve/SCH_Schematic2_2026-09-08.pdf)，视觉范围和限制见 [[wiki/sources/custom-board-schematic|逐文件来源笔记]]。原理图不证明实物可承受任何给定功率。继续通电验证前应先确认 VCC 与电脑 USB VBUS 没有误接；本轮不要求用户带电改线。
 
 官方核查补充：E-Port V2 同轴线 43/36 分别为 ONLINE/HIGH_PWR_REQ，均允许直接或经 0 欧电阻接地；在位后默认 13.6 V，高电压仍需 SDK 协议选择。飞机是 USB Host，负载是 Device。因此已报告的两组接地符合该接口规则，但不是成功申请的证明。[DJI 飞行器硬件接口，核查日 2026-09-08](https://developer.dji.com/doc/payload-sdk-tutorial/cn/payload-quick-start/configure-the-hardware-environment/drone-port.html)
 
 ## 软件申请边界
+
+### FTS_PWM 与 24 V 申请
+
+M400 的 E-Port V2 同轴接口第 37 脚 `FTS_PWM` 是飞行终止系统的紧急停桨输入，信号由安全载荷发给飞行器。M400 仅 E4 支持此功能。项目使用 SkyPort V3 接 E1 申请 24 V 时无需驱动该脚，高压请求使用第 36 脚 `HIGH_PWR_REQ`。接口定义核查于 2026-12-09。[DJI 飞行器硬件接口，同轴线引脚表](https://developer.dji.com/doc/payload-sdk-tutorial/cn/payload-quick-start/drone-port.html)
+
+### 电源管理流程
 
 1. 先有匹配目标设备的 OSAL/HAL、真实可通信链路和合法应用配置，再完成 SDK 初始化及飞机/适配器识别。凭据不记录在 Wiki 中。本批未完整摄取 SDK Core 启动链路。
 2. 初始化电源管理。头文件要求申请前注册引脚写回调；不能因为硬件固定接地就假定回调可省略或空回调必然可用。
@@ -69,7 +78,7 @@ tags:
 4. 检查确实进入申请分支、申请返回码及后续实测结果。服务函数成功返回不一定意味着执行了申请。
 5. 按用户范围，在自制板 VCC/GND 用万用表确认 24 V 即完成本次验收；不将此记录扩写为带载或飞行验证成功。本轮没有执行申请或测压步骤。
 
-证据：[电源 API](../../psdk_lib/include/dji_power_management.h) 的 Init / RegWriteHighPowerApplyPinCallback / ApplyHighPowerSyncV2；[示例](../../samples/sample_c/module_sample/power_management/test_power_management.c) 的 DjiTest_PowerManagementStartService。API 枚举允许表达 13.6 / 17 / 24 V，不自动保证全部转接器支持每档。
+证据：[电源 API](../../psdk_lib/include/dji_power_management.h) 的 Init / RegWriteHighPowerApplyPinCallback / ApplyHighPowerSyncV2；[示例](../../samples/archieve/sample_c/module_sample/power_management/test_power_management.c) 的 DjiTest_PowerManagementStartService。API 枚举允许表达 13.6 / 17 / 24 V，不自动保证全部转接器支持每档。
 
 官方电源管理页说明 V2 的指定电压申请用于 SkyPort V3 / E-Port V2，并将 Manifold 3 对外输出高压列为另一功能。这里不调用 OutputHighPower 来代替向飞机申请。[DJI 电源管理，核查日 2026-09-08](https://developer.dji.com/doc/payload-sdk-tutorial/en/function-overview/basic-function/power-management.html)
 
@@ -77,7 +86,7 @@ tags:
 
 普通电脑 Host 口与飞机 Host 口之间，不能用被动转接或换 USB 插头建立负载 Device。当前电脑仅知运行 Windows，未查询其 USB 控制器；不能排除特殊 Device/双角色硬件，但不能假定存在。换到 Linux、WSL 或安装 libusb 本身也不创建缺失的 Device 控制器。
 
-本仓 [Linux USB HAL](../../samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.c) 明确分 Host/libusb 与 Device/端点文件两条路径；[端点头文件](../../samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h) 假定 /dev/usb-ffs 文件已准备好。[根 CMake](../../CMakeLists.txt) 默认 Linux/manifold3，并非 Windows 即插即用应用。本批没有验证 Windows 移植或任何 USB 枚举。
+本仓 [Linux USB HAL](../../samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.c) 明确分 Host/libusb 与 Device/端点文件两条路径；[端点头文件](../../samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h) 假定 /dev/usb-ffs 文件已准备好。[根 CMake](../../CMakeLists.txt) 默认 Linux/manifold3，并非 Windows 即插即用应用。本批没有验证 Windows 移植或任何 USB 枚举。
 
 后续可评估两条路线，尚未选型、购买或实施：
 

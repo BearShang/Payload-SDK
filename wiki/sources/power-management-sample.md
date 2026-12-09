@@ -2,13 +2,13 @@
 title: 高功率申请示例分支
 type: source
 status: verified
-updated: 2026-09-08
+updated: 2026-11-02
 sources:
-  - samples/sample_c/module_sample/power_management/test_power_management.c
+  - samples/archieve/sample_c/module_sample/power_management/test_power_management.c
 tags:
   - source
   - high-power
-source_path: samples/sample_c/module_sample/power_management/test_power_management.c
+source_path: samples/archieve/sample_c/module_sample/power_management/test_power_management.c
 source_hash: e2a3ca208d122d4996abc948887b63bf8fc646a5a985ea6e00b88185a52c754f
 ingested_at: 2026-09-08
 ---
@@ -17,7 +17,7 @@ ingested_at: 2026-09-08
 
 ## 来源身份与范围
 
-[原始文件](../../samples/sample_c/module_sample/power_management/test_power_management.c)
+[原始文件](../../samples/archieve/sample_c/module_sample/power_management/test_power_management.c)
 - 全文件阅读，证据角色为本仓特定示例实现；版本边界见 [[wiki/sources/sdk-version|SDK 版本声明]]。
 
 ## 证据地图与结论
@@ -43,3 +43,8 @@ ingested_at: 2026-09-08
 - [[wiki/sources/source-inventory|来源清单]]
 - [[wiki/index|Wiki 索引]]
 
+
+## 2026-11-02 归档路径核对
+
+依据用户已归档的说明更新位置，原位置 → 当前位置：
+- `samples/sample_c/module_sample/power_management/test_power_management.c` → `samples/archieve/sample_c/module_sample/power_management/test_power_management.c`；旧、新 SHA-256 均为 `e2a3ca208d122d4996abc948887b63bf8fc646a5a985ea6e00b88185a52c754f`，内容一致，仅迁移引用。

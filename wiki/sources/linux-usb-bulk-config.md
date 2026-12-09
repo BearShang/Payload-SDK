@@ -2,13 +2,13 @@
 title: Linux USB Bulk 端点配置
 type: source
 status: verified
-updated: 2026-09-08
+updated: 2026-11-02
 sources:
-  - samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h
+  - samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h
 tags:
   - source
   - high-power
-source_path: samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h
+source_path: samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h
 source_hash: 22e7e24e04da2b307d16c615a83a361edb9493f773304eab14b53daf220a1be4
 ingested_at: 2026-09-08
 ---
@@ -17,7 +17,7 @@ ingested_at: 2026-09-08
 
 ## 来源身份与范围
 
-[原始文件](../../samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h)
+[原始文件](../../samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h)
 - 全文件阅读；仅为 Raspberry Pi 示例头文件的配置快照。
 
 ## 证据地图与结论
@@ -41,3 +41,8 @@ ingested_at: 2026-09-08
 - [[wiki/sources/source-inventory|来源清单]]
 - [[wiki/index|Wiki 索引]]
 
+
+## 2026-11-02 归档路径核对
+
+依据用户已归档的说明更新位置，原位置 → 当前位置：
+- `samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h` → `samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h`；旧、新 SHA-256 均为 `22e7e24e04da2b307d16c615a83a361edb9493f773304eab14b53daf220a1be4`，内容一致，仅迁移引用。

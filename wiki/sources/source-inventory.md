@@ -2,7 +2,7 @@
 title: Payload-SDK 来源清单
 type: overview
 status: draft
-updated: 2026-09-09
+updated: 2026-11-02
 sources: []
 tags:
   - inventory
@@ -10,12 +10,36 @@ tags:
 
 # 来源清单
 
+## 当前 STM32 批次（2026-11-02）
+
+用户已将其余路线归档，当前入口为 [[wiki/components/stm32-payload-board|STM32 板与固件]]。本批摄取原理图及 13 个启动、接口、配置和工程文件，每个独立登记；不是整个固件目录的全面审计。其余模块、bootloader、第三方 HAL/RTOS/USB 栈与二进制仍待摄取，生成文件不作为来源。用户说明资料出自 `xianyumaijia/`；该目录保留为溯源及当前工程依赖。
+
+| 来源 | SHA-256 | 笔记与范围 |
+| --- | --- | --- |
+| `hardware/SCH_PSDK_STM32_2026-11-02.pdf` | `0b4287ce813ca35261b45cd93af6a159c354ad8c3e55f3afcce29c7781bf126d` | [[wiki/sources/stm32-board-schematic|STM32 板原理图]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/application/main.c` | `bf079aeb9d32ee33fbb5aa8494317c5c7245f6a31fe9accfb43ce540193c9701` | [[wiki/sources/stm32-main|STM32 启动入口]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/application/application.c` | `6e872cc0cb07a716fdd494982ef0caba22890cfa769cac6c6c1992cee76e82b4` | [[wiki/sources/stm32-application|STM32 应用初始化]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/application/dji_sdk_config.h` | `13a31b9f1fc29c9064551fa7445b54b327e3f956bb642761e89d949dc1cff9e7` | [[wiki/sources/stm32-config|STM32 模块开关]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/hal/hal_uart.c` | `5a3a82ffeb488fc9c51b941cb5280c5435fa5cb068d3409c7c0a3fdc968851e5` | [[wiki/sources/stm32-hal-uart|STM32 UART 适配]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/drivers/BSP/uart.h` | `0ccbb62ff68d8e53c6f861c28e0d243b758de1491c4aacc6851a8e015dc123e6` | [[wiki/sources/stm32-uart-config|STM32 日志串口配置]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/drivers/BSP/uart.c` | `69668a8646ecac915c44fe07c6a68b0e6d2c25f575a501125c6db759d955f533` | [[wiki/sources/stm32-uart-driver|STM32 串口驱动]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/drivers/BSP/stm32f4xx_hal_msp.c` | `00f330f0d11a260709a966a553a561bd7bb03b3252f7d9c905e2f4285bcf8493` | [[wiki/sources/stm32-uart-msp|STM32 串口引脚]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/hal/hal_i2c.c` | `9833a65d08839a1b41c9af28b2ad105e214fde9a8f6fae5f3021f4737dd76329` | [[wiki/sources/stm32-hal-i2c|STM32 认证 I2C 适配]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/drivers/BSP/apply_high_power.c` | `4605c707580aeb0c8f80d8fc42575eca0e3fd09d58f5bdb8f15105bb3aa5069d` | [[wiki/sources/stm32-high-power-pin|STM32 高功率引脚实现]] |
+| `samples/sample_c_stm32/module_sample/power_management/test_power_management.c` | `e90cb2e24335c8702ef560849b9a6df044d7a139bb84f3e7549481a6ad4dac4d` | [[wiki/sources/stm32-power-sample|STM32 电源管理示例]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/project/mdk/mdk_app.uvprojx` | `6d0aa179355495e590b3a40bdd5d5287b7c518020d562f899bebbf0e0b63636d` | [[wiki/sources/stm32-keil-project|STM32 Keil 工程依赖]] |
+| `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/project/mdk/mdk_app.sct` | `7cff0044db031f8bbed17c22704cbe477e2dfe3726ccf7e1903d071111554237` | [[wiki/sources/stm32-link-layout|STM32 应用链接布局]] |
+| `samples/sample_c_stm32/module_sample/widget/test_widget.c` | `9d174a1df9a374d22ff558c08880abe4b6b431e071711f791c82496206886057` | [[wiki/sources/stm32-widget-sample|STM32 Widget 示例]] |
+
+## 历史批次
+
+
 2026-09-08 完成高功率申请定向摄取，逐文件登记见下节。没有计算全仓指纹或宣称全仓摄取完成；未列入本批的资料仍待摄取。已摄取只表示限定范围有来源摘要，不表示实物验证。
 
 | 来源位置 | 证据角色 | 状态 |
 | --- | --- | --- |
 | [doc](../../doc/) | 随仓说明、参考设计和模板 | 待摄取 |
-| [硬件原理图](../../hardware/SCH_Schematic2_2026-09-08.pdf) | 项目硬件资料，发布状态未确认 | 已摄取第 1 页供电/跳帽/USB 拓扑并视觉复核；实物与高速信号质量未验证 |
+| [硬件原理图](../../hardware/archieve/SCH_Schematic2_2026-09-08.pdf) | 项目硬件资料，发布状态未确认 | 已摄取第 1 页供电/跳帽/USB 拓扑并视觉复核；实物与高速信号质量未验证 |
 | [SDK 库与头文件](../../psdk_lib/) | SDK 声明与二进制身份 | 电源管理与版本头文件已摄取；其余待摄取 |
 | [示例](../../samples/) | 特定版本工程实现 | 下表登记的电源/GD32 GPIO/Linux USB 文件已摄取；其余待摄取 |
 | [工具](../../tools/) | 原有随仓工具 | 待摄取；Wiki 维护工具不作为技术来源 |
@@ -32,18 +56,27 @@ tags:
 
 | 仓库相对路径 | SHA-256 | 来源笔记及范围 |
 | --- | --- | --- |
-| `hardware/SCH_Schematic2_2026-09-08.pdf` | `ca31c43b26ab6d7a47e15bcb41963327e32dc4fd6ead4a45f7e1b3405426e3c2` | [[wiki/sources/custom-board-schematic|自制转接板原理图]] |
+| `hardware/archieve/SCH_Schematic2_2026-09-08.pdf` | `ca31c43b26ab6d7a47e15bcb41963327e32dc4fd6ead4a45f7e1b3405426e3c2` | [[wiki/sources/custom-board-schematic|自制转接板原理图]] |
 | `psdk_lib/include/dji_power_management.h` | `51cfcbcab2f3fd54e377a3b7b0fb09bfe805a8ed68abb33543ccfd65e4649b63` | [[wiki/sources/power-management-api|电源管理 API 声明]] |
 | `psdk_lib/include/dji_version.h` | `c69d052d7b71f625192e9fd9b1436005f9db3d36dbb789d6166b96999cf8d66a` | [[wiki/sources/sdk-version|本仓 SDK 版本声明]] |
-| `samples/sample_c/module_sample/power_management/test_power_management.c` | `e2a3ca208d122d4996abc948887b63bf8fc646a5a985ea6e00b88185a52c754f` | [[wiki/sources/power-management-sample|高功率申请示例分支]] |
-| `samples/sample_c/platform/rtos_freertos/gd32f527_development_board/drivers/BSP/apply_high_power.c` | `4976d4b10c2843259e076379f790e81400ac9e674cf4bae704de81ea413d7768` | [[wiki/sources/gd32-high-power-pin|GD32 高功率 GPIO 示例]] |
-| `samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.c` | `56b805bf27b10d3044455c63a02ac218883c63a42e3ae2524210d9211dec17fe` | [[wiki/sources/linux-usb-bulk-implementation|Linux USB Bulk 适配实现]] |
-| `samples/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h` | `22e7e24e04da2b307d16c615a83a361edb9493f773304eab14b53daf220a1be4` | [[wiki/sources/linux-usb-bulk-config|Linux USB Bulk 端点配置]] |
+| `samples/archieve/sample_c/module_sample/power_management/test_power_management.c` | `e2a3ca208d122d4996abc948887b63bf8fc646a5a985ea6e00b88185a52c754f` | [[wiki/sources/power-management-sample|高功率申请示例分支]] |
+| `samples/archieve/sample_c/platform/rtos_freertos/gd32f527_development_board/drivers/BSP/apply_high_power.c` | `4976d4b10c2843259e076379f790e81400ac9e674cf4bae704de81ea413d7768` | [[wiki/sources/gd32-high-power-pin|GD32 高功率 GPIO 示例]] |
+| `samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.c` | `56b805bf27b10d3044455c63a02ac218883c63a42e3ae2524210d9211dec17fe` | [[wiki/sources/linux-usb-bulk-implementation|Linux USB Bulk 适配实现]] |
+| `samples/archieve/sample_c/platform/linux/raspberry_pi/hal/hal_usb_bulk.h` | `22e7e24e04da2b307d16c615a83a361edb9493f773304eab14b53daf220a1be4` | [[wiki/sources/linux-usb-bulk-config|Linux USB Bulk 端点配置]] |
 | `CMakeLists.txt` | `18b663d7bf19f4d9b446dbebc3de84894d6cf30199e7d2e86685473a57f91a59` | [[wiki/sources/root-build-entry|根构建入口的平台范围]] |
 
 另核查 DJI 官方在线接口、电源管理和开发套件说明，访问日期与链接保存在 [[wiki/architecture/high-power-feasibility|可行性评估]]。网页不是本地逐文件摄取身份，不计入上述 8 个文件，也没有虚构快照哈希。
 
 ## 后续现场记录
+
+- 2026-11-02 新增工程观察：`test/raw/stm32-uart3-counters-2026-11-02.json`，SHA-256 `13b002b9eb70c204088f3c3f6554f4da19a270c93d9d6d24818499f44f8ddf8e`；[[wiki/components/stm32-payload-board|SkyPort V3 路径与 USART3 计数]]，用户确认 CN2/SkyPort V3/M400 E1，两轮只读缓存统计显示发送活动、未记录接收。
+
+
+- 2026-11-02 新增工程观察：`test/raw/stm32-uart-identification-2026-11-02.json`，SHA-256 `ad0ea5fad165f879226352ff099c766eebad0d63ed15dd1e33386d7edf49c9f2`；[[wiki/components/stm32-payload-board|应用运行与 UART0 识别失败]]，COM12 分段被动捕获及 SWD RUNNING/VTOR 状态，用户自行复位，助手未写入设备。
+
+
+- 2026-11-02 新增工程观察（未单独建立来源摄取笔记）：`test/raw/stm32-boot-readback-2026-11-02.json`，SHA-256 `e8c01cf0786d21425df1c743b524c6727f98018fe167078867c79954d0f74c33`；[[wiki/components/stm32-payload-board|STM32 板调试器回读]]：引导区全 FF、应用段一致、CPU LOCKUP、COM3 五秒零字节；没有擦写或复位。
+
 
 - 2026-09-09 追加工程观察（未单独来源摄取）：`test/raw/e300-custom-req-open-core-trial-2026-09-09.json`，SHA-256 `702e506d1eb498a7a94b0e50820861821582e86d38712b47daabd74554d07c80`；[[wiki/experiments/e300-usb-uart-2026-09-09|移除 HIGH_PWR_REQ 跳帽对照]]，仍在识别阶段超时，无改善，已恢复关闭且未重启或申请电压。
 

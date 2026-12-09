@@ -2,13 +2,13 @@
 title: 自制转接板原理图
 type: source
 status: draft
-updated: 2026-09-09
+updated: 2026-11-02
 sources:
-  - hardware/SCH_Schematic2_2026-09-08.pdf
+  - hardware/archieve/SCH_Schematic2_2026-09-08.pdf
 tags:
   - source
   - high-power
-source_path: hardware/SCH_Schematic2_2026-09-08.pdf
+source_path: hardware/archieve/SCH_Schematic2_2026-09-08.pdf
 source_hash: ca31c43b26ab6d7a47e15bcb41963327e32dc4fd6ead4a45f7e1b3405426e3c2
 ingested_at: 2026-09-08
 ---
@@ -17,7 +17,7 @@ ingested_at: 2026-09-08
 
 ## 来源身份与范围
 
-[原始文件](../../hardware/SCH_Schematic2_2026-09-08.pdf)
+[原始文件](../../hardware/archieve/SCH_Schematic2_2026-09-08.pdf)
 - 证据角色：硬件设计意图；文件名日期为 2026-09-08，发布版本、PCB 版本及实物一致性未知。
 - 范围：唯一一页（第 1 页）完整视觉复核，另放大检查右下角 JUMP。派生图仅保存在 `wiki/.tmp/high-power/`。
 - Poppler 提示缺少 Symbol / ArialUnicode 字体；已在图像中读清本次所用引脚号、网络名和连线，不据此确认所有字形无缺失。
@@ -72,3 +72,8 @@ DJI 说明官方板用白点标记 1 号脚，同轴插头在规定引脚面视�
 - [[wiki/architecture/high-power-feasibility|自制板高功率可行性]]
 - [[wiki/sources/source-inventory|来源清单]]
 - [[wiki/index|Wiki 索引]]
+
+## 2026-11-02 归档路径核对
+
+依据用户已归档的说明更新位置，原位置 → 当前位置：
+- `hardware/SCH_Schematic2_2026-09-08.pdf` → `hardware/archieve/SCH_Schematic2_2026-09-08.pdf`；旧、新 SHA-256 均为 `ca31c43b26ab6d7a47e15bcb41963327e32dc4fd6ead4a45f7e1b3405426e3c2`，内容一致，仅迁移引用。

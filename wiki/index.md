@@ -2,7 +2,7 @@
 title: Payload-SDK Wiki 索引
 type: overview
 status: draft
-updated: 2026-09-09
+updated: 2026-12-09
 sources: []
 tags:
   - index
@@ -11,11 +11,35 @@ tags:
 
 # Payload-SDK Wiki
 
+M400 引脚查询见 [[wiki/architecture/high-power-feasibility#FTS_PWM 与 24 V 申请|FTS_PWM 紧急停桨输入与 HIGH_PWR_REQ 高压请求]]。
+
+## 当前路线（2026-12-09）
+
+DJI-PSDK_v1.0 已完成 [[wiki/experiments/gd32e508-psdk-port#V1.0 整图审查结论|PWR、MCU 两页原理图审查]]。记录包括 CN1 逐脚核对结果、请求灯的 JTAG 复用条件和样板验收项。
+
+DJI-PSDK_v1.0 原理图已采用 E508 原生 USB。三灯指示请求档位，C12 按现图保留。见 [[wiki/experiments/gd32e508-psdk-port#DJI-PSDK_v1.0 原理图评审|原理图评审与样板待测项]]。
+
+MCU 页采用 25 MHz 外部晶体 X1，已确认保留无外接反馈电阻的接法，与 E508 CDC 示例匹配的时钟配置见 [[wiki/experiments/gd32e508-psdk-port#USB 时钟与校准参考|X1 接线、负载电容及实测边界]]。
+
+STM32 已在 M400 的 SkyPort V3 / E1 上完成应用启动，单次 24 V 申请返回 0。GD32E508RET6 已完成两套静态库的离线链接核查，尚待目标板实测。见 [[wiki/experiments/gd32e508-psdk-port|GD32E508 资源占用、移植范围与验收条件]]。
+
+若考虑省去 CP2102，见 [[wiki/experiments/gd32e508-psdk-port#用 E508 原生 USBHS 替换 CP2102|E508 USBHS 直连方案与现版交换板引脚限制]]。
+
+## STM32 历史排查（2026-11-02）
+
+使用 [[wiki/components/stm32-payload-board|新 STM32 板与 sample_c_stm32 固件]]，资料由用户从 xianyumaijia 导出，其余路线已归档。已摄取原理图及 13 个关键固件文件。
+
+最新：补烧操作后应用已运行，SWD 状态 RUNNING、VTOR=0x08010000；COM12 收到重复的 UART0 连接识别失败日志，设备时间 68.765 秒最终超时，随后核心初始化失败并按源码路径退出启动任务。SDK UART0 对应 USART3，不是日志口 USART2。用户已确认 CN2 → SkyPort V3 → M400 E1；USART3 发送缓存有活动、接收最高占用为 0，下一步核对 PB10/PB11 波形。尚无识别、认证或核心初始化成功证据。
+
+此前 VCC 实测为 13.7 V；电源管理示例关闭，未申请升压。空引导区、LOCKUP 和下载误用 ST-LINK 属于此前已定位阶段，不能继续当作当前运行状态。旧 E300 路线的接法、24 V 目标和试验保留为历史。
+
+## 历史路线记录（2026-09-08 至 2026-09-09）
+
 持久化项目知识库入口。已摄取首批 8 个本地文件及后续 17 份 E300 检查记录，并补充核查官方接口说明。2026-09-09 官方板/E3/双 CP2102 路线核心初始化和飞机信息读取成功，反初始化报 0xec；自制板/SkyPort V3 路线仍未通过，尚未申请电压或进行飞行验证。
 
 **旧 J10 路线保持停用：曾发生重启，console 恢复后未再重载注销模块。见 [[wiki/sources/e300-resumed-restart-record|历史重启记录]]。当前使用 J3 外置桥接器，不沿用旧路线的运行状态。**
 
-## 从这里开始
+## 历史排查过程
 
 排查已按用户要求暂停。官方板 SWITCH 附近候选器件据用户报告为三脚、丝印 V8SOF，型号未知，不能将其认定为完整双路 USB 数据选择器；尚未定位官方板 D+/D- 的实际切换器件。自制板识别问题未解决，未申请或验证 24 V。
 
@@ -51,6 +75,7 @@ CN1 最新复核：原理图 1–45 脚网络分配与 DJI 同轴定义逐项一
 
 ## 分类
 
+- [[wiki/experiments/keil-long-path-2026-11-02|Keil 编译排查]]：用户实际目标为 sample_c_stm32，统一引用 3.14 SDK 后原路径完整 Rebuild 零错误、零警告；此前另一份嵌套工程的长路径记录保留为历史。
 - [[wiki/architecture/high-power-feasibility|自制板高功率可行性]]：M400 / SkyPort V3、跳帽与供电边界、USB 角色、申请 API 和待确认条件。状态 draft，不是操作授权。
 - [[wiki/experiments/e300-usb-readonly-2026-09-08|E300 只读 SSH 与 J3 接口核对]]：用户确认 J3 靠上孔且仅接一根 USB；CON2/CON3 分别接模组 USB2/USB3，接线后 UDC 仍为空。E300 独立供电，仅以自制板 VCC/GND 测得 24 V 验收。
 - [[wiki/sources/source-inventory|逐文件来源登记]]：原理图、电源 API、示例、版本及 Linux USB / 构建入口的来源笔记。
