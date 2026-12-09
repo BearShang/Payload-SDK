@@ -1,6 +1,6 @@
 # STM32 已运行基线
 
-2026-12-08，M400 / SkyPort V3 / E1 上应用已启动，单次 24 V 请求返回 0；该次记录中未填写 VCC 万用表读数。原始记录为本机资料 `test/raw/stm32-m400-application-start-2026-12-08-131623.json` 和 `test/raw/stm32-m400-24v-request-2026-12-08-132839.json`。下文保留 11 月各阶段的观察。
+2026-12-08，M400 / SkyPort V3 / E1 上应用已启动，单次 24 V 请求返回 0；该次记录中未填写 VCC 万用表读数。原始记录已在本机归档，原路径为 `test/raw/stm32-m400-application-start-2026-12-08-131623.json` 和 `test/raw/stm32-m400-24v-request-2026-12-08-132839.json`。下文保留 11 月各阶段的观察。
 
 ### 适用范围
 
@@ -31,7 +31,7 @@
 
 用户确认 PA2 与 U33 TX 都已用示波器测量，无信号，并授权连接现有调试器检查。识别到 AT-Link 的 CMSIS-DAP 和 COM3 虚拟串口；以 attach、不复位、不暂停方式读取，auto_unlock=false、resume_on_disconnect=false。没有执行固件写入或设备控制代码。
 
-原始观察与比对摘要（本地资料 `test/raw/stm32-boot-readback-2026-11-02.json`），SHA-256 `e8c01cf0786d21425df1c743b524c6727f98018fe167078867c79954d0f74c33`：
+原始观察与比对摘要（本机归档，原路径 `test/raw/stm32-boot-readback-2026-11-02.json`），SHA-256 `e8c01cf0786d21425df1c743b524c6727f98018fe167078867c79954d0f74c33`：
 
 | 检查 | 结果 | 含义 |
 | --- | --- | --- |
@@ -78,7 +78,7 @@
 
 ### 2026-11-02 应用已运行，UART0 识别失败
 
-用户补烧操作后报告收到日志并释放 COM12，随后自行复位。助手只做串口被动读取和 SWD attach 状态读取，没有复位、暂停、下载或向串口发送字节。现场记录（本地资料 `test/raw/stm32-uart-identification-2026-11-02.json`），SHA-256 `ad0ea5fad165f879226352ff099c766eebad0d63ed15dd1e33386d7edf49c9f2`。
+用户补烧操作后报告收到日志并释放 COM12，随后自行复位。助手只做串口被动读取和 SWD attach 状态读取，没有复位、暂停、下载或向串口发送字节。现场记录（本机归档，原路径 `test/raw/stm32-uart-identification-2026-11-02.json`），SHA-256 `ad0ea5fad165f879226352ff099c766eebad0d63ed15dd1e33386d7edf49c9f2`。
 
 - COM12 枚举为 CH340，使用 921600/8N1、无流控、DTR/RTS=false。首次 15.03 秒收到 0 字节；不能仅凭此断言程序停止。
 - 随后两次 SWD 状态均 RUNNING，VTOR=0x08010000，USART3 BRR=0x2A、CR1=0x202C，GPIOB MODER=0x00A00295、AFRH=0x00007700；说明应用向量表及 USART3 配置已经建立。当前 ELF 没有可用的目标变量符号，未读取收发缓存计数，不虚构接收量。
@@ -96,7 +96,7 @@ application.c 的 DjiCore_Init 失败分支记录 core init error 后 goto out�
 
 用户确认实际接法为：新板 CN2 同轴口 → SkyPort V3 → M400 E1。图纸上 CN2 的 E-Port V2 (M400) 标注不替代现场转接件身份；当前按 SkyPort V3 路径记录。
 
-USART3 计数回读（本地资料 `test/raw/stm32-uart3-counters-2026-11-02.json`），SHA-256 `13b002b9eb70c204088f3c3f6554f4da19a270c93d9d6d24818499f44f8ddf8e`。此前 AXF 无变量符号，本轮改用同次构建的 build/mdk_app.map，核对 AXF 哈希、时间、复位向量及板上应用向量后读取变量；没有使用 2025 年旧 buildmdk_app.map。
+USART3 计数回读（本机归档，原路径 `test/raw/stm32-uart3-counters-2026-11-02.json`），SHA-256 `13b002b9eb70c204088f3c3f6554f4da19a270c93d9d6d24818499f44f8ddf8e`。此前 AXF 无变量符号，本轮改用同次构建的 build/mdk_app.map，核对 AXF 哈希、时间、复位向量及板上应用向量后读取变量；没有使用 2025 年旧 buildmdk_app.map。
 
 两次相隔 2 秒的只读 attach：CPU 均 RUNNING，s_isApplicationStart=false。RX 容量 8192，读写索引均 0，最高排队字节 0，丢失字节 0；TX 容量 2048，读写索引均 95，最高排队字节 20，丢失字节 0。
 

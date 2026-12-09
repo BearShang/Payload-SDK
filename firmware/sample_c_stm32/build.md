@@ -12,13 +12,13 @@
 
 用户随后明确目标为 `samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/project/mdk/mdk_app.uvprojx`。此前验证的是另一份工程，不能把下文历史短路径结果当作此工程的修复。当前目标无需 P: 映射。
 
-2026-11-02 从用户给出的原始绝对路径完整 Rebuild，复现 1 错误、5 警告：失败日志（本地资料 `test/raw/keil-stm32-version-mismatch-2026-11-02.log`）。`test_flight_control.c:1826` 的 `T_DjiFtsPwmEscTriggerStatus` 未定义，另有旧接口隐式声明等警告。
+2026-11-02 从用户给出的原始绝对路径完整 Rebuild，复现 1 错误、5 警告：失败日志（本机归档，原路径 `test/raw/keil-stm32-version-mismatch-2026-11-02.log`）。`test_flight_control.c:1826` 的 `T_DjiFtsPwmEscTriggerStatus` 未定义，另有旧接口隐式声明等警告。
 
 根因是版本混用：该示例文件 Git blob 为 `9cef6b8adacb8fa8a64c07a2642a88b99d3ac678`，与 Git HEAD 中原嵌套 3.14 示例相同；工程却引用根目录 `psdk_lib`（`dji_version.h` 为 3.16.0 build 2338）。原嵌套 SDK 头文件版本为 3.14.0 build 2296，包含示例所调用的旧接口；两份 ARMCC 静态库 SHA-256 亦不同。
 
 修复仅修改[目标工程](platform/rtos_freertos/stm32f4_discovery/project/mdk/mdk_app.uvprojx)内 36 处 SDK 路径引用，统一指向仓库内 `xianyumaijia/Payload-SDK-release-v3.14.0/psdk_lib` 的 include、头文件条目和静态库，保留 STM32 示例源码。校验这些文件均存在，工程差异仅为路径替换。
 
-再次从原绝对路径完整 Rebuild：进程退出码 0，0 Error(s)、0 Warning(s)，生成 `Objects/mdk_app.axf`；成功日志（本地资料 `test/raw/keil-stm32-version-fixed-2026-11-02.log`）。未烧录或运行硬件。此工程目前依赖该嵌套 3.14 SDK 目录，迁移时须一并保留。
+再次从原绝对路径完整 Rebuild：进程退出码 0，0 Error(s)、0 Warning(s)，生成 `Objects/mdk_app.axf`；成功日志（本机归档，原路径 `test/raw/keil-stm32-version-fixed-2026-11-02.log`）。未烧录或运行硬件。此工程目前依赖该嵌套 3.14 SDK 目录，迁移时须一并保留。
 
 ### 历史：另一份嵌套工程的路径问题
 
@@ -42,4 +42,4 @@ subst P: "$((Get-Location).Path)\xianyumaijia\Payload-SDK-release-v3.14.0"
 
 短路径首次 Rebuild 消除了缺头文件错误，但出现 5 处对象文件写入错误（Invalid argument），原因尚未确定。随后 Build 重编失败文件并链接，结果 0 Error(s)、0 Warning(s)，Code=251768、RO-data=87744、RW-data=17624、ZI-data=113800。
 
-本次保留首次 Rebuild 日志（本地资料 `test/raw/keil-short-path-rebuild-2026-11-02.log`）和补编成功日志（本地资料 `test/raw/keil-short-path-build-2026-11-02.log`）作为实验原始记录；未复制构建产物进 Wiki。原长路径未改变，从原路径重新打开仍可能复现。该验证不代表其他编译器版本、平台或硬件验证完成。
+本次保留首次 Rebuild 日志（本机归档，原路径 `test/raw/keil-short-path-rebuild-2026-11-02.log`）和补编成功日志（本机归档，原路径 `test/raw/keil-short-path-build-2026-11-02.log`）作为实验原始记录；未复制构建产物进 Wiki。原长路径未改变，从原路径重新打开仍可能复现。该验证不代表其他编译器版本、平台或硬件验证完成。
