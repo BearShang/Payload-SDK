@@ -4,3 +4,9 @@
 # Python runtime caches.
 __pycache__/
 *.pyc
+
+/hardware/*.backup
+/hardware/archieve
+/hardware/*_backup/
+/xianyumaijia/资料/*_backup/
+/datasheets/MCU/

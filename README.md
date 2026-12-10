@@ -45,10 +45,6 @@ bugs. Please refer to the release notes for detailed changes list.
 * Optimized exception logging and removed redundant warning messages in the PSDK C / C++ Samples.
 * Added mechanism description and usage documentation for the Manifold 3 adaptive power feature.
 
-## License
-
-Payload SDK codebase is MIT-licensed. Please refer to the LICENSE file for detailed information.
-
 ## Support
 
 You can get official support from DJI and the community with the following methods:

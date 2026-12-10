@@ -1,0 +1,15 @@
+# Local application identity and Keil build output.
+/platform/rtos_freertos/stm32f4_discovery/application/dji_sdk_app_info.h
+Objects/
+Listings/
+build/
+*.uvguix.*
+*.uvoptx
+*.dbgconf
+*.hex
+*.axf
+*.map
+*.dep
+*.bin
+*.lst
+.vscode/

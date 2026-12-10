@@ -11,3 +11,5 @@ build/
 *.map
 *.dep
 *.bin
+*.lst
+.vscode/

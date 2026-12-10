@@ -48,7 +48,7 @@ if (USE_SYSTEM_ARCH MATCHES LINUX)
             )
 elseif (USE_SYSTEM_ARCH MATCHES RTOS)
     add_definitions(-DSYSTEM_ARCH_RTOS)
-    add_subdirectory(samples/sample_c/platform/rtos_freertos/stm32f4_discovery/project/armgcc)
+    add_subdirectory(samples/sample_c_stm32/platform/rtos_freertos/stm32f4_discovery/project/armgcc)
 endif ()
 
 add_custom_target(${PROJECT_NAME} ALL)
